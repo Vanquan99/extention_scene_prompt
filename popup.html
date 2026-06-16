@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Labs Scene Image Flow</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Scene Image Flow</h1>
+          <p>Viết timeline, prompt và gửi sang Google Labs.</p>
+        </div>
+        <span id="connectionState" class="badge">Idle</span>
+      </header>
+
+      <section class="panel">
+        <label for="description">Description</label>
+        <textarea id="description" rows="8" placeholder="Ví dụ: Một cô gái du hành qua thành phố tương lai để tìm lại ký ức đã mất..."></textarea>
+
+        <div class="grid two">
+          <label>
+            Cách chia cảnh
+            <select id="sceneMode">
+              <option value="ai">AI tự chọn số cảnh</option>
+              <option value="manual">Tự nhập số cảnh</option>
+            </select>
+          </label>
+          <label>
+            <span id="sceneCountLabel">Số cảnh tối đa</span>
+            <input id="sceneCount" type="number" min="3" max="30" value="12">
+          </label>
+        </div>
+
+        <div id="aiSettings" class="ai-settings">
+          <div class="grid three">
+            <label>
+              AI routing
+              <select id="aiProvider">
+                <option value="auto">Auto free fallback</option>
+                <option value="gemini">Gemini free tier</option>
+                <option value="openai">OpenAI fallback</option>
+              </select>
+            </label>
+            <label>
+              Model ưu tiên
+              <input id="aiModel" value="gemini-3.1-flash-lite">
+            </label>
+            <label>
+              Gemini API key
+              <input id="geminiApiKey" type="password" autocomplete="off" placeholder="AIza...">
+            </label>
+            <label>
+              OpenAI API key
+              <input id="openaiApiKey" type="password" autocomplete="off" placeholder="sk-...">
+            </label>
+            <label class="wide">
+              Model fallback
+              <input id="fallbackModels" value="gemini-3.1-flash-lite, gemini-3.5-flash, gemini-2.5-flash-lite, gemini-2.0-flash-lite">
+            </label>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Tỉ lệ ảnh
+            <select id="aspectRatio">
+              <option value="16:9">16:9</option>
+              <option value="9:16">9:16</option>
+              <option value="1:1">1:1</option>
+              <option value="4:5">4:5</option>
+              <option value="3:2">3:2</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>
+            Prompt chung cho style ảnh
+            <textarea id="style" rows="4">vector illustration, flat design, clean line art, smooth shading, semi-realistic cartoon style, elegant colors, high detail, professional digital artwork, 4k.</textarea>
+          </label>
+          <label>
+            Nhân vật / đối tượng cố định
+            <input id="continuity" placeholder="Ví dụ: nữ chính áo khoác đỏ, tóc bob đen, vòng cổ bạc">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="generatePlan" class="primary">Tạo timeline & prompt</button>
+          <button id="openLabs">Mở Google Labs</button>
+          <button id="runAutomation">Gửi prompt sang Labs</button>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-line">
+          <strong>Trạng thái</strong>
+          <span id="statusText">Chưa có timeline.</span>
+        </div>
+        <div id="progress" class="progress" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Timeline</h2>
+          <div class="actions compact">
+            <button id="copyPrompts">Copy prompts</button>
+            <button id="exportJson">Export JSON</button>
+          </div>
+        </div>
+        <div id="sceneList" class="scene-list"></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
